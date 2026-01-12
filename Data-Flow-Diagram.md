@@ -1,5 +1,3 @@
-# Data Flow Diagram
-
 This diagram focuses on what data moves where, not the control loop itself. It’s ideal for understanding how telemetry, estimates, and commands propagate.
 
 ```ASCII
