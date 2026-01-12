@@ -47,7 +47,49 @@ The project is organized into five primary packages:
 
 ---
 
-## **📄 File‑by‑File Descriptions**
+## **High‑Level System Architecture Diagram**
+
+This diagram shows how the entire software system fits together — packages, modules, and data flow — without going into control‑loop detail.
+
+```ASCII
++-------------------------------------------------------------+
+|                    3-Axis PID Position Controller           |
++-------------------------------------------------------------+
+|                                                             |
+|  +-------------------+       +---------------------------+  |
+|  |     main.py       | ----> |     Controller Loop       |  |
+|  | (entry point)     |       |  (controller/controller)  |  |
+|  +-------------------+       +---------------------------+  |
+|                                                             |
+|                                                             |
+|  +-------------------+       +---------------------------+  |
+|  |   DroneInterface  | <---- |   RC Commands (lr,fb,ud)  |  |
+|  | (drone/drone_*)   | ----> |   Sensor Requests         |  |
+|  +-------------------+       +---------------------------+  |
+|                                                             |
+|                                                             |
+|  +-------------------+       +---------------------------+  |
+|  |  StateEstimator   | <---- |  Raw DroneState           |  |
+|  | (controller/...)  | ----> |  EstimatedState           |  |
+|  +-------------------+       +---------------------------+  |
+|                                                             |
+|                                                             |
+|  +-------------------------------------------------------+  |
+|  |                       PID Layer                       |  |
+|  |  pid_x   pid_y   pid_z   pid_yaw  (control/pid/*)     |  |
+|  +-------------------------------------------------------+  |
+|                                                             |
+|                                                             |
+|  +-------------------+       +---------------------------+  |
+|  |   utils/*         | ----> | config, filters, logging  |  |
+|  +-------------------+       +---------------------------+  |
+|                                                             |
++-------------------------------------------------------------+
+```
+
+---
+
+## **File‑by‑File Descriptions**
 
 ### **Top‑Level**
 - **`main.py`** — Serves as the entry point of the system, initializing the drone interface and launching the 3‑axis PID controller’s main control loop.
