@@ -1,5 +1,3 @@
-# PID Hover Controller — Control Loop Diagram
-
 ```ASCII
                           +-----------------------------+
                           |         Environment         |
